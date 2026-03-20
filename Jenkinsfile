@@ -1,54 +1,58 @@
 pipeline {
     agent any
 
-    tools {
-        // Make sure Jenkins knows your dotnet path
-        // Or use "dotnet" installed in PATH
-    }
-
     stages {
         stage('Checkout') {
             steps {
-                git 'https://github.com/axelma199/csharptest.git'
+                // Checkout your Git repo
+                git 'https://github.com/yourusername/CSharpApp.git'
             }
         }
 
         stage('Restore') {
             steps {
                 // Restore NuGet packages
-                sh 'dotnet restore'
+                bat 'dotnet restore'
             }
         }
 
         stage('Build') {
             steps {
                 // Build solution in Debug mode
-                sh 'dotnet build --configuration Debug'
+                bat 'dotnet build --configuration Debug'
             }
         }
 
         stage('Test') {
             steps {
-                // Run unit tests
-                sh 'dotnet test --no-build --verbosity normal'
+                // Run all unit tests
+                bat 'dotnet test --no-build --verbosity normal'
+            }
+        }
+
+        stage('Run App') {
+            steps {
+                // Run your main .cs project (console app)
+                // Replace CSharpApp/CSharpApp.csproj with your path
+                bat 'dotnet run --project CSharpApp/CSharpApp.csproj'
             }
         }
 
         stage('Lint / Format Check') {
             steps {
-                // Optional: install dotnet-format for code style checks
-                sh 'dotnet tool install -g dotnet-format || true'
-                sh 'dotnet format --verify-no-changes'
+                // Optional: check code formatting
+                bat 'dotnet tool install -g dotnet-format || echo Already installed'
+                bat 'dotnet format --verify-no-changes'
             }
         }
     }
 
     post {
         success {
-            echo 'Build and tests passed!'
+            echo '✅ Build, tests, and run completed successfully!'
         }
         failure {
-            echo 'Something failed, check Jenkins logs!'
+            echo '❌ Something failed! Check the logs.'
         }
     }
 }
