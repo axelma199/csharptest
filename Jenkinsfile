@@ -5,7 +5,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 // Checkout your Git repo
-                git 'https://github.com/yourusername/CSharpApp.git'
+                git 'https://github.com/axelma199/csharptest/.git'
             }
         }
 
